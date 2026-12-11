@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héritage 0x00 — un CTF de succession numérique</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">✝</span>
+    <div>
+      <div class="title">Héritage <span>0x00</span></div>
+      <div class="sub">Succession numérique de Victor Lanthier (1961 – 2026)</div>
+    </div>
+  </div>
+  <div class="clock" id="clock-box" title="Temps de jeu avant l'effacement du serveur (1 minute réelle = 6 minutes de jeu)">
+    <div class="clock-label">Effacement du serveur dans</div>
+    <div class="clock-value" id="clock">72:00:00</div>
+  </div>
+  <div class="score"><span id="score">0</span>/16<br><small>drapeaux</small></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="dossier" class="active">Le dossier</button>
+  <button data-tab="bureau">Le bureau de Victor</button>
+  <button data-tab="heritiers">Les héritiers</button>
+  <button data-tab="final">Le coffre final</button>
+  <button data-tab="drapeaux">Drapeaux</button>
+</nav>
+
+<main>
+
+<!-- ================================================================ DOSSIER -->
+<section id="dossier" class="panel active">
+  <article class="paper letter">
+    <p class="letterhead">ÉTUDE DE MAÎTRE AGNÈS ROLLAND — NOTAIRE À ANNECY</p>
+    <p class="right">Annecy, le 10 décembre 2026</p>
+    <p><strong>Objet :</strong> Succession Lanthier — désignation d'un exécuteur testamentaire numérique</p>
+    <p>Madame, Monsieur,</p>
+    <p>Monsieur <strong>Victor Lanthier</strong>, cryptographe, est décédé le 8 décembre 2026. Par une disposition aussi
+    inhabituelle que précise, il vous a désigné(e) comme exécuteur testamentaire de sa vie numérique.</p>
+    <p>Son testament définitif est <strong>chiffré</strong>. La clé a été découpée par la méthode de Shamir en
+    <strong>cinq morceaux</strong>, confiés à cinq proches. <strong>Trois morceaux authentiques</strong> suffisent à la reconstruire.</p>
+    <p>Une difficulté : Monsieur Lanthier avait installé un « interrupteur de l'homme mort ». Faute de signe de vie,
+    son serveur s'effacera dans <strong>72 heures</strong>. Le compteur en haut de cette page vous indique le temps restant.</p>
+    <p>Une seconde difficulté : il semble que tout le monde, dans cette famille, ne vous dise pas la vérité.</p>
+    <p>Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+    <p class="right sign">Maître Agnès Rolland</p>
+  </article>
+
+  <div class="paper rules">
+    <h3>Règles du jeu</h3>
+    <ul>
+      <li>16 drapeaux au format <code>HERITAGE{...}</code>, à soumettre dans l'onglet <em>Drapeaux</em>.</li>
+      <li>Le temps de jeu s'écoule six fois plus vite que le temps réel. Chaque indice coûte <strong>6 heures</strong>.</li>
+      <li>Un check-in valide sur le serveur de Victor rapporte <strong>24 heures</strong>. À vous de trouver comment.</li>
+      <li>À zéro, le serveur est effacé mais le jeu continue en « mode archive » : seule votre fierté en souffre.</li>
+      <li>Outils conseillés : un terminal, <code>git</code>, <code>gpg</code>, <code>sqlite3</code>/<code>strings</code>,
+      <code>exiftool</code>, Python. Tout est faisable hors ligne avec les fichiers fournis.</li>
+      <li>Tout est fictif : les personnes, les adresses, les IP et le notaire.</li>
+    </ul>
+    <button class="ghost small" id="reset">Recommencer la partie</button>
+  </div>
+</section>
+
+<!-- ================================================================ BUREAU -->
+<section id="bureau" class="panel">
+  <div class="grid2">
+    <div class="paper">
+      <h3>Le carnet en ligne</h3>
+      <p>Victor tenait un blog. Les cryptographes paranoïaques écrivent beaucoup… et oublient parfois de relire leur code source.</p>
+      <p><a class="btn" href="victor/index.html" target="_blank">Ouvrir le carnet de Victor →</a></p>
+    </div>
+    <div class="paper terminal">
+      <h3>deadman.lanthier.fr — check-in</h3>
+      <pre class="term">$ curl -X POST https://deadman.lanthier.fr/checkin -d token=????????????????
+<span id="checkin-out">en attente d'un jeton de 16 caractères hexadécimaux…</span></pre>
+      <form id="checkin-form" class="inline">
+        <input id="checkin-token" placeholder="jeton (16 hex)" autocomplete="off" spellcheck="false">
+        <button>Envoyer</button>
+      </form>
+    </div>
+  </div>
+  <div class="paper">
+    <h3>Ce qu'on a trouvé sur son bureau</h3>
+    <ul class="clues">
+      <li>Un post-it : « <em>robots, ne lisez pas mes brouillons</em> ».</li>
+      <li>Un livre ouvert sur l'interpolation de Lagrange, annoté au crayon : « <em>mod 2^127 − 1</em> ».</li>
+      <li>Une tasse froide. Un chat roux qui vous fixe avec reproche.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ HÉRITIERS -->
+<section id="heritiers" class="panel">
+  <div class="heirs">
+
+    <article class="paper heir">
+      <header><span class="avatar">L</span><div><h3>Léa Lanthier</h3><small>la fille · morceau n° 1</small></div></header>
+      <p class="quote">« Papa m'a envoyé cette photo de nous au lac l'été dernier, avec juste un mot : <em>regarde bien</em>.
+      Je l'ai regardée cent fois. Je n'y ai vu que nous deux et Pistache. »</p>
+      <img src="files/lea_photo_lac.png" alt="Photo de famille au bord du lac" class="photo">
+      <a class="file" href="files/lea_photo_lac.png" download>lea_photo_lac.png</a>
+    </article>
+
+    <article class="paper heir">
+      <header><span class="avatar">H</span><div><h3>Hugo Lanthier</h3><small>le frère · morceau n° 2</small></div></header>
+      <p class="quote">« On ne se parlait plus. Et voilà qu'il m'écrit deux fois, avec deux morceaux différents.
+      Je vous transfère toute ma boîte, débrouillez-vous pour savoir lequel est le vrai. »</p>
+      <a class="file" href="files/hugo_boite_mail.mbox" download>hugo_boite_mail.mbox</a>
+    </article>
+
+    <article class="paper heir">
+      <header><span class="avatar">M</span><div><h3>Marc Ferrand</h3><small>l'associé · morceau n° 3</small></div></header>
+      <p class="quote">« Victor était mon meilleur ami. Voici mon morceau, sans discuter :</p>
+      <pre class="share" id="marc-share"></pre>
+      <p class="quote">Et pour vous prouver ma bonne foi, je vous confie la base SMS de mon vieux téléphone.
+      Vous verrez : je n'ai rien à cacher. »</p>
+      <a class="file" href="files/marc_sms.db" download>marc_sms.db</a>
+    </article>
+
+    <article class="paper heir">
+      <header><span class="avatar">C</span><div><h3>Claire Morel</h3><small>l'ex-épouse · morceau n° 4</small></div></header>
+      <p class="quote">« Il m'a laissé son coffre de mots de passe, évidemment sans le mot de passe. Mais je connais sa recette,
+      il n'en a jamais changé : <em>le nom du chat, en minuscules, suivi de son année de naissance, tout attaché</em>.
+      Quant à savoir comment s'appelle le chat en ce moment… »</p>
+      <a class="file" href="files/claire_coffre.vault" download>claire_coffre.vault</a>
+      <form id="vault-form" class="inline">
+        <input id="vault-pw" type="password" placeholder="mot de passe maître" autocomplete="off">
+        <button>Ouvrir</button>
+      </form>
+      <div id="vault-out"></div>
+    </article>
+
+    <article class="paper heir">
+      <header><span class="avatar">A</span><div><h3>Maître Agnès Rolland</h3><small>la notaire · morceau n° 5</small></div></header>
+      <p class="quote">« Deux versions du testament sont arrivées à l'étude, toutes deux signées à mon nom. Je n'en ai signé
+      qu'<strong>une</strong>. Pour vérifier, voici l'empreinte officielle de ma clé, telle qu'elle figure au registre de l'étude :</p>
+      <pre class="share" id="fpr"></pre>
+      <a class="file" href="files/testament_version_A.txt.asc" download>testament_version_A.txt.asc</a>
+      <a class="file" href="files/testament_version_B.txt.asc" download>testament_version_B.txt.asc</a>
+      <a class="file" href="files/cles_publiques_recues.asc" download>cles_publiques_recues.asc</a>
+    </article>
+
+    <article class="paper heir">
+      <header><span class="avatar">V</span><div><h3>Victor Lanthier</h3><small>le défunt · ses archives</small></div></header>
+      <p class="quote">Le dépôt de ses fichiers de configuration, retrouvé grâce à ses brouillons, est aussi disponible ici.
+      Un historique Git n'oublie presque rien.</p>
+      <a class="file" href="files/victor-dotfiles.zip" download>victor-dotfiles.zip</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================================================================ FINAL -->
+<section id="final" class="panel">
+  <div class="paper">
+    <h3>Le coffre final</h3>
+    <p>Le testament est chiffré en AES-256-GCM. La clé est dérivée du secret de Shamir reconstruit
+    (corps premier : 2<sup>127</sup> − 1). Collez ici au moins trois morceaux au format <code>x-y</code> (y en hexadécimal).
+    L'interpolation est faite pour vous… mais si l'un des morceaux est faux, le résultat le sera aussi.</p>
+    <textarea id="shares-in" rows="5" placeholder="1-....&#10;2-....&#10;4-...." spellcheck="false"></textarea>
+    <div class="row">
+      <button id="combine">Reconstituer et ouvrir</button>
+      <a class="file" href="files/testament_final.enc" download>testament_final.enc</a>
+    </div>
+    <pre class="term" id="final-out">—</pre>
+  </div>
+</section>
+
+<!-- ================================================================ DRAPEAUX -->
+<section id="drapeaux" class="panel">
+  <div class="paper">
+    <form id="flag-form" class="inline big">
+      <input id="flag-in" placeholder="HERITAGE{...}" autocomplete="off" spellcheck="false">
+      <button>Soumettre</button>
+    </form>
+    <p id="flag-msg" class="msg"></p>
+  </div>
+  <div id="flag-list" class="flaglist"></div>
+</section>
+
+</main>
+
+<footer>Héritage 0x00 · CTF d'entraînement · tout est fictif · <a href="https://github.com/vbenji23">vbenji23</a></footer>
+
+<div id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

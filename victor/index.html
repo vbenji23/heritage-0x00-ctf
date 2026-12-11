@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le carnet de Victor Lanthier</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#f4efe4;color:#2b2620;font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65}
+h1{font-weight:normal;border-bottom:1px solid #c9bfa8;padding-bottom:10px} h2{font-weight:normal;margin-top:40px}
+.date{color:#8a7d66;font-size:.9em} code{background:#e9e1cf;padding:1px 4px} a{color:#7a2e1f}
+</style></head><body>
+<!-- Note pour moi-même : ne jamais laisser de secrets dans le HTML. HERITAGE{c0mm3nt41r3s_b4v4rds} -->
+<h1>Le carnet de Victor Lanthier</h1>
+<p><em>Cryptographe à la retraite, jardinier débutant, paranoïaque confirmé.</em></p>
+
+<h2>À propos</h2>
+<p>Né à Annecy le 27 avril 1961. Trente ans à concevoir des systèmes de chiffrement pour des gens qui ne m'ont jamais
+dit à quoi ils servaient. Aujourd'hui, je partage ma maison au bord du lac avec Pistache, un chat roux
+qui a plus d'autorité que moi.</p>
+
+<h2>Pourquoi je ne fais confiance à personne (même pas à moi)</h2>
+<p class="date">12 mars 2026</p>
+<p>Un secret confié à une seule personne est un secret qui mourra avec elle, ou qui sera trahi par elle.
+La solution existe depuis 1979 : Adi Shamir a montré qu'on peut découper un secret en <em>n</em> morceaux,
+de façon qu'il en faille <em>k</em> pour le reconstruire, et qu'avec <em>k-1</em> morceaux on n'apprenne <strong>rien</strong>.</p>
+<p>J'utilise le corps premier du nombre de Mersenne 2<sup>127</sup> − 1. Chaque morceau s'écrit <code>x-y</code>,
+avec <code>y</code> en hexadécimal. Je laisse l'interpolation de Lagrange en exercice au lecteur.</p>
+
+<h2>L'interrupteur de l'homme mort</h2>
+<p class="date">2 juin 2026</p>
+<p>Si je ne donne plus signe de vie pendant 72 heures, mon serveur efface tout. Un simple script cron. Ceux qui
+savent lire un script sauront aussi comment gagner un peu de temps.</p>
+
+<h2>Mes clés GPG</h2>
+<p class="date">9 septembre 2026</p>
+<p>Je ne signe plus rien moi-même : c'est Maître Agnès Rolland, mon notaire, qui authentifie mes dernières volontés.
+Méfiez-vous de quiconque prétend parler en son nom : un nom sur une clé ne prouve <strong>rien</strong>.
+Seule l'empreinte compte.</p>
+
+<p style="margin-top:60px;color:#8a7d66">— V.L. · <a href="../index.html">retour au bureau</a></p>
+</body></html>

@@ -1,0 +1,75 @@
+From victor@lanthier.fr Thu Oct 22 09:14:03 2026
+Return-Path: <victor@lanthier.fr>
+Received: from mail.lanthier.fr (mail.lanthier.fr [91.198.12.40])
+	by mx.hugolanthier.fr with ESMTPS id 7F3A21C0
+	for <hugo@hugolanthier.fr>; Thu, 22 Oct 2026 09:14:03 +0200
+Authentication-Results: mx.hugolanthier.fr;
+	spf=pass smtp.mailfrom=lanthier.fr;
+	dkim=pass header.d=lanthier.fr
+From: Victor Lanthier <victor@lanthier.fr>
+To: Hugo Lanthier <hugo@hugolanthier.fr>
+Subject: Ton morceau
+Date: Thu, 22 Oct 2026 09:13:58 +0200
+Message-ID: <20261022091358.4411@lanthier.fr>
+X-Lanthier-Seal: SEVSSVRBR0V7czM0dV80dXRoM250MXF1M30=
+Content-Type: text/plain; charset=utf-8
+
+Hugo,
+
+On ne s'est pas parlé depuis dix ans, et c'est autant ma faute que la tienne.
+Garde ceci précieusement, ne le donne à personne avant ma mort :
+
+    2-20efa2a07c7c28b8e156c7511ac52d77
+
+Ton frère,
+V.
+
+From noreply@lanthier-fr.net Mon Dec 07 23:52:41 2026
+Return-Path: <noreply@lanthier-fr.net>
+Received: from unknown (HELO desktop-7q2) ([185.73.41.9])
+	by smtp.lanthier-fr.net with ESMTP id 0042AB
+	for <hugo@hugolanthier.fr>; Mon, 07 Dec 2026 23:52:41 +0100
+Received: from smtp.lanthier-fr.net (smtp.lanthier-fr.net [5.39.120.14])
+	by mx.hugolanthier.fr with ESMTP id 99B1E0
+	for <hugo@hugolanthier.fr>; Mon, 07 Dec 2026 23:52:44 +0100
+Authentication-Results: mx.hugolanthier.fr;
+	spf=fail smtp.mailfrom=lanthier-fr.net;
+	dkim=none
+From: Victor Lanthier <victor@lanthier.fr>
+To: Hugo Lanthier <hugo@hugolanthier.fr>
+Subject: URGENT - correction de ton morceau
+Date: Mon, 07 Dec 2026 23:52:30 +0100
+Message-ID: <a81f3e2c@desktop-7q2>
+X-Mailer: Microsoft Outlook 16.0
+Content-Type: text/plain; charset=utf-8
+
+Hugo,
+
+Le morceau que je t'ai envoyé en octobre était faux, une erreur de ma part.
+Voici le bon, oublie l'ancien :
+
+    2-30cc44e515f85c8931d5daace2ecf985
+
+V.
+
+From etude.rolland@notaires.fr Wed Dec 09 10:02:11 2026
+Return-Path: <etude.rolland@notaires.fr>
+Received: from smtp.notaires.fr (smtp.notaires.fr [62.210.44.7])
+	by mx.hugolanthier.fr with ESMTPS id 3C0FFE
+	for <hugo@hugolanthier.fr>; Wed, 09 Dec 2026 10:02:11 +0100
+Authentication-Results: mx.hugolanthier.fr;
+	spf=pass smtp.mailfrom=notaires.fr;
+	dkim=pass header.d=notaires.fr
+From: Etude de Maitre Agnes Rolland <etude.rolland@notaires.fr>
+To: Hugo Lanthier <hugo@hugolanthier.fr>
+Subject: Succession Lanthier - convocation
+Date: Wed, 09 Dec 2026 10:02:05 +0100
+Message-ID: <succ-lanthier-0012@notaires.fr>
+Content-Type: text/plain; charset=utf-8
+
+Monsieur,
+
+Nous avons le regret de vous confirmer le décès de votre frère, survenu le 8 décembre 2026.
+Un exécuteur testamentaire a été désigné. Merci de lui transmettre tout élément utile.
+
+L'étude.
