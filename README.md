@@ -6,7 +6,7 @@ Un CTF d'entraînement en navigateur, d'un genre un peu différent : personne n'
 
 ## Jouer
 
-- En ligne : activer GitHub Pages sur la branche `main` (dossier racine), puis ouvrir `index.html`.
+- En ligne : activer GitHub Pages sur la branche `main` (dossier racine), puis ouvrir https://vbenji23.github.io/heritage-0x00-ctf/ ou `index.html`.
 - En local : `python3 -m http.server` dans le dossier, puis http://localhost:8000.
 
 Tous les fichiers d'enquête sont téléchargeables depuis le jeu (dossier `files/`) et l'ensemble se résout hors ligne.
